@@ -82,6 +82,12 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[A-Za-z]{2,}$/;
 const URL_LIKE_RE = /(https?:|www\.|:\/\/|[a-z0-9-]+\.[a-z]{2,}\/)/i;
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+/**
+ * A field name holding "?" is a form scraped and replayed by a client that
+ * cannot encode Arabic: every Arabic letter of a real field name (رقم_الجوال)
+ * arrives as "?" (???_??????). No field on the site's forms contains "?".
+ */
+const MANGLED_KEY_RE = /\?/;
 const LINE_BREAKS_RE = /[\r\n\u2028\u2029]+/g;
 
 export async function onRequestPost(context) {
@@ -93,8 +99,11 @@ export async function onRequestPost(context) {
   if (parsed.error) return json({ success: false, message: "طلب غير صالح." }, 400);
   const data = parsed.data;
 
-  // Honeypot — pretend success so bots do not retry.
-  if (data[HONEYPOT_KEY]) return json({ success: true, message: "تمّ الاستلام." });
+  // Honeypot, or a scraped form replayed with its Arabic field names mangled
+  // to "?" (the 2026-11 "Free AI API" run) — pretend success so bots do not
+  // retry or adapt.
+  if (data[HONEYPOT_KEY] || Object.keys(data).some((k) => MANGLED_KEY_RE.test(k)))
+    return silentAccept();
 
   const clientIp = request.headers.get("CF-Connecting-IP") || "";
 
@@ -144,8 +153,13 @@ export async function onRequestPost(context) {
   // Links in a name or phone field are the signature of the spam run; a real
   // buyer never types one there. Answer like a honeypot hit so the sender
   // learns nothing.
-  if (URL_LIKE_RE.test(name) || URL_LIKE_RE.test(phone))
-    return json({ success: true, message: "تمّ الاستلام." });
+  if (URL_LIKE_RE.test(name) || URL_LIKE_RE.test(phone)) return silentAccept();
+
+  // Every lead form on the site requires a name and a mobile number; only the
+  // Turnstile-verified path may arrive with an email alone. An unverified
+  // email-only submission is the shape of the 2026-11 spam runs ("Free AI API",
+  // wallet probes), whose Reply-To points at the spammer's domain.
+  if (!humanVerified && !name && !phone) return silentAccept();
 
   if (await isRateLimited(env.DB, clientIp))
     return json(
@@ -510,6 +524,11 @@ async function sendMail(apiKey, message) {
 }
 
 /* ── responses ─────────────────────────────────────────────── */
+
+/** The honeypot answer: indistinguishable from success, nothing stored or sent. */
+function silentAccept() {
+  return json({ success: true, message: "تمّ الاستلام." });
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {

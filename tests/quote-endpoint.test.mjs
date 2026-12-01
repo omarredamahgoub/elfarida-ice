@@ -132,6 +132,102 @@ describe("/api/quote", () => {
     );
   });
 
+  // Payloads below are copied from the leads table (2026-11-13 → 12-01).
+  const FREE_AI_API_RUN = {
+    email: "api@apianthropicfreekey.com",
+    subject: "Free AI API",
+    "??????_???????": "",
+    "??????": "",
+    "??????_?????_??": "",
+    "?????": "",
+    "?????_????????": "",
+    "???????": "",
+    "????????_???_???????": "",
+    "??????_????_??????": "",
+    "???_?????": "",
+    "???": "",
+    "???_?????_??": "",
+    "???_???????": "",
+    "???_??????": "",
+  };
+  const WALLET_PROBE = {
+    address: "0x0",
+    wallet: "x",
+    mnemonic: "x",
+    email: "probe@example.com",
+    password: "x",
+    amount: "1",
+  };
+  const REAL_CONTACT_PAGE_LEAD = {
+    رقم_الطلب: "EFI-2611",
+    subject: "طلب عرض سعر جديد - الفريدة آيس",
+    إجمالي_المساحة: "24",
+    الحجم_الإجمالي: "72",
+    الاسم: "عميل حقيقي",
+    الجوال: "0598000000",
+    المدينة: "الدمام",
+    طول: "6",
+    عرض: "4",
+    ارتفاع: "3",
+    نوع_الباب: "مفصلي",
+    ملاحظات: "",
+    الموافقة_على_التواصل: "on",
+    protected: "1",
+  };
+
+  for (const [label, body] of [
+    ["the mangled-field 'Free AI API' run", FREE_AI_API_RUN],
+    ["an unverified email-only wallet probe", WALLET_PROBE],
+  ]) {
+    test(`${label} is accepted silently: nothing stored, nothing mailed`, async () => {
+      const r = await post(body);
+      assert.equal(r.status, 200);
+      assert.equal(r.body.success, true);
+      assert.equal(db.leads.length, 0);
+      assert.equal(sent.length, 0);
+      assert.equal(db.quota.length, 0);
+    });
+  }
+
+  test("mangled field names are dropped even with a name and phone present", async () => {
+    await post({ ...FREE_AI_API_RUN, name: "x", phone: "0500000000" });
+    assert.equal(db.leads.length, 0);
+    assert.equal(sent.length, 0);
+  });
+
+  test("a real contact-page lead without a Turnstile token still reaches the owner", async () => {
+    const r = await post(REAL_CONTACT_PAGE_LEAD);
+    assert.equal(r.status, 200);
+    assert.equal(db.leads.length, 1);
+    assert.equal(db.leads[0].name, "عميل حقيقي");
+    assert.equal(db.leads[0].phone, "0598000000");
+    assert.deepEqual(r.recipients, [["info@elfaridaice.com"]]);
+  });
+
+  test("the same real lead with a verified Turnstile token is stored and mailed", async () => {
+    const r = await post({ ...REAL_CONTACT_PAGE_LEAD, turnstileToken: "valid" });
+    assert.equal(r.status, 200);
+    assert.equal(db.leads.length, 1);
+    assert.deepEqual(r.recipients, [["info@elfaridaice.com"]]);
+  });
+
+  test("a Turnstile-verified email-only request is still accepted", async () => {
+    const r = await post({ email: "buyer@example.com", protected: "1", turnstileToken: "valid" });
+    assert.equal(r.status, 200);
+    assert.equal(db.leads.length, 1);
+    assert.deepEqual(r.recipients, [["info@elfaridaice.com"], ["buyer@example.com"]]);
+  });
+
+  test("the home-page quick form (Name, Phone, Service) still reaches the owner", async () => {
+    const r = await post({
+      Name: "Ali",
+      Phone: "0500000000",
+      Service: "غرف تبريد",
+      protected: "1",
+    });
+    assert.equal(r.status, 200);
+    assert.equal(db.leads.length, 1);
+  });
   test("a failed Turnstile token is rejected", async () => {
     const r = await post({ name: "A", protected: "1", turnstileToken: "forged" });
     assert.equal(r.status, 403);
