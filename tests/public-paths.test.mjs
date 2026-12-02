@@ -99,6 +99,7 @@ test("every top-level repository entry is accounted for", async (t) => {
     "js",
     "industries",
     "lib",
+    "vendor",
     "partials",
     ".well-known",
     "functions",

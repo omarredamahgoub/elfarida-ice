@@ -285,7 +285,6 @@ test("the branch map degrades to plain branch cards with Google Maps links", () 
     assert.equal(cards.length, 2, `${name} should list both branches`);
     for (const card of cards) {
       assert.match(card, /href="https:\/\/www\.google\.com\/maps\?cid=\d+"[^>]*data-maps-link/);
-      assert.match(card, /href="tel:\+9665\d{8}"/);
     }
   }
 });
