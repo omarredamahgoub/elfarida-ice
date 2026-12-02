@@ -275,3 +275,17 @@ test("Turnstile loads on demand instead of with every page", () => {
     }
   }
 });
+
+test("the branch map degrades to plain branch cards with Google Maps links", () => {
+  for (const name of ["index.html", "index-en.html", "contact.html", "contact-en.html"]) {
+    const html = read(join(ROOT, name));
+    assert.match(html, /data-branches /, `${name} has no branch section`);
+    assert.match(html, /js\/branches-map\.js\?v=/, `${name} does not load the map`);
+    const cards = html.match(/<li[^>]*data-lat="[\d.]+" data-lng="[\d.]+"[\s\S]*?<\/li>/g) || [];
+    assert.equal(cards.length, 2, `${name} should list both branches`);
+    for (const card of cards) {
+      assert.match(card, /href="https:\/\/www\.google\.com\/maps\?cid=\d+"[^>]*data-maps-link/);
+      assert.match(card, /href="tel:\+9665\d{8}"/);
+    }
+  }
+});

@@ -79,7 +79,14 @@ export default [
     // Wrangler writes generated bundles into a .wrangler/ directory beside each
     // config it builds, so the pattern has to match at any depth — the Worker in
     // workers/digest/ has one of its own.
-    ignores: ["node_modules/**", "backups/**", "**/.wrangler/**", "dist/**", ...MINIFIED_JS],
+    ignores: [
+      "node_modules/**",
+      "backups/**",
+      "**/.wrangler/**",
+      "dist/**",
+      "vendor/**",
+      ...MINIFIED_JS,
+    ],
   },
   js.configs.recommended,
   prettier,
@@ -89,6 +96,7 @@ export default [
       "js/conversion-kit.js",
       "js/maintenance-estimator.js",
       "js/turnstile-lazy.js",
+      "js/branches-map.js",
     ],
     languageOptions: {
       ecmaVersion: 2022,

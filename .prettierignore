@@ -3,6 +3,7 @@ node_modules
 backups
 .wrangler
 dist
+vendor
 
 # ملفات JS مُصغَّرة يدويًا (لا يوجد خط بناء بعد) — راجع eslint.config.mjs لنفس القائمة
 js/about.js
