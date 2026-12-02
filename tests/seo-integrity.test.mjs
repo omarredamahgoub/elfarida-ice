@@ -14,6 +14,11 @@
  *   4. Wide tables pushed the article column past the phone screen, clipping
  *      the text of 37 articles on a 390px viewport.
  *   5. The www host served a full duplicate of the site.
+ *   6. Share buttons pointed at "#", six articles stacked two floating
+ *      WhatsApp buttons, and two profile pages switched language to the home
+ *      page instead of their own counterpart.
+ *   7. English pages still promised a quotation "within 24 hours" after the
+ *      Arabic pages had dropped that commitment.
  */
 
 import { test } from "node:test";
@@ -170,4 +175,49 @@ test("the www host redirects permanently to the apex host", async (t) => {
     assert.equal(canonicalRedirect(new URL("https://elfaridaice.com/")), null);
     assert.equal(canonicalRedirect(new URL("https://main.elfarida-ice.pages.dev/")), null);
   });
+});
+
+test("share links and floating buttons do real work", () => {
+  const offenders = [];
+  for (const { file, rel } of PAGES) {
+    const html = read(file);
+    for (const tag of html.match(/<a\b[^>]*aria-label="مشاركة عبر[^"]*"[^>]*>/g) || []) {
+      if (/href="#"/.test(tag)) offenders.push(`${rel}: dead share link`);
+    }
+    if (html.includes('class="wa-float-btn"'))
+      offenders.push(`${rel}: second floating WhatsApp button`);
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("every page loads the language switch resolver", () => {
+  const missing = PAGES.filter(({ file }) => {
+    const html = read(file);
+    return html.includes("js/site-shell.js") && !html.includes("js/lang-switch.js");
+  }).map(({ rel }) => rel);
+  assert.deepEqual(missing, []);
+});
+
+test("English pages make no quotation-turnaround promise", () => {
+  const PROMISE =
+    /\b(?:quote|quotation|reply|replies|responds|solution)\b[^.<"]{0,60}within\s+24\s+hours/i;
+  const offenders = PAGES.filter(({ rel }) => /-en\.html$/.test(rel))
+    .filter(({ file }) => PROMISE.test(read(file).replace(/\s+/g, " ")))
+    .map(({ rel }) => rel);
+  assert.deepEqual(offenders, []);
+});
+
+test("Arabic copy has no doubled definite-article typo", () => {
+  const offenders = PAGES.filter(({ file }) => read(file).includes("لـال")).map(({ rel }) => rel);
+  assert.deepEqual(offenders, []);
+});
+
+test("only confirmed form submissions count as leads", () => {
+  const kit = read(join(ROOT, "js", "conversion-kit.js"));
+  const trackContact = kit.slice(
+    kit.indexOf("function trackContact("),
+    kit.indexOf("function recordContactEvent(")
+  );
+  assert.ok(trackContact.length > 0, "trackContact not found");
+  assert.doesNotMatch(trackContact, /generate_lead/);
 });

@@ -99,6 +99,11 @@
   /**
    * Reports a contact-intent click to GA4. Fires for phone and WhatsApp alike
    * so the two channels can be compared against form submissions.
+   *
+   * A click only opens the dialer or WhatsApp; it is not a lead. It is
+   * therefore reported as `contact_click` alone, and `generate_lead` is kept
+   * for confirmed form submissions, so the lead count and the Google Ads
+   * conversion fed from it measure enquiries that actually arrived.
    * @param {string} channel  "whatsapp" | "phone"
    * @param {string} location where on the page the click happened
    */
@@ -111,13 +116,6 @@
         page_path: window.location.pathname,
         page_language: lang(),
       });
-      if (channel === "whatsapp" || channel === "phone") {
-        gtagPush("event", "generate_lead", {
-          lead_source: channel,
-          lead_location: location,
-          page_path: window.location.pathname,
-        });
-      }
     } catch (_) {
       /* analytics must never break a contact action */
     }
