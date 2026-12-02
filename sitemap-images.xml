@@ -15,7 +15,7 @@
   </url>
 
   <url>
-    <loc>https://elfaridaice.com/services.html</loc>
+    <loc>https://elfaridaice.com/services</loc>
     <image:image>
       <image:loc>https://elfaridaice.com/assets/gallery/1-1-1.webp</image:loc>
       <image:title>1 1 1</image:title>
@@ -67,7 +67,7 @@
   </url>
 
   <url>
-    <loc>https://elfaridaice.com/projects.html</loc>
+    <loc>https://elfaridaice.com/projects</loc>
     <image:image>
       <image:loc>https://elfaridaice.com/assets/gallery/evaporator.webp</image:loc>
       <image:title>evaporator</image:title>

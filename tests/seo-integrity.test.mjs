@@ -1,0 +1,173 @@
+/**
+ * Search-facing invariants of the published pages.
+ *
+ * Each check below corresponds to a defect measured on the live site:
+ *
+ *   1. Every canonical, hreflang, sitemap entry and internal link pointed at a
+ *      `.html` URL that Cloudflare Pages answers with a 308 to the extensionless
+ *      one. Search Console indexed the redirecting variants, so ranking signals
+ *      were split across two URLs per page and every click paid an extra hop.
+ *   2. Twenty Arabic pages declared no English alternate, and thirteen articles
+ *      sent x-default to the home page, so the language clusters never formed.
+ *   3. Eighteen English pages shipped Arabic sentences and Arabic temperature
+ *      units, visible to English readers and to search engines alike.
+ *   4. Wide tables pushed the article column past the phone screen, clipping
+ *      the text of 37 articles on a 390px viewport.
+ *   5. The www host served a full duplicate of the site.
+ */
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { canonicalRedirect } from "../functions/_middleware.js";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const ORIGIN = "https://elfaridaice.com";
+const SKIP = new Set(["node_modules", ".git", "backups", ".wrangler", "dist", "tests", "partials"]);
+const NOT_CONTENT = new Set(["404.html", "404-en.html", "offline.html", "digital-portfolio.html"]);
+
+function walkHtml(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP.has(entry.name)) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, out);
+    else if (entry.name.endsWith(".html")) out.push(full);
+  }
+  return out;
+}
+
+const PAGES = walkHtml(ROOT)
+  .map((file) => ({ file, rel: relative(ROOT, file).split("\\").join("/") }))
+  .filter(({ rel }) => !NOT_CONTENT.has(rel));
+
+const read = (file) => readFileSync(file, "utf8");
+
+/** The public URL Pages serves a source file under. */
+function publicUrl(rel) {
+  const path = rel.replace(/\.html$/, "");
+  return path === "index" ? `${ORIGIN}/` : `${ORIGIN}/${path}`;
+}
+
+/** hreflang → href for every <link rel="alternate" hreflang> on a page. */
+function alternates(html) {
+  const out = {};
+  for (const tag of html.match(/<link\b[^>]*\bhreflang=[^>]*>/g) || []) {
+    const lang = tag.match(/hreflang="([^"]+)"/)[1];
+    out[lang] = tag.match(/href="([^"]+)"/)[1];
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+const withoutStructuredData = (html) =>
+  html.replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/g, "");
+
+test("internal links, canonicals and alternates use extensionless URLs", () => {
+  // A same-site URL ending in .html, quoted or as sitemap text. Partials are
+  // fetched as files by js/site-shell.js and are not pages.
+  const HTML_URL = new RegExp(
+    String.raw`["'>(](?:https://(?:www\.)?elfaridaice\.com)?(?![a-z][a-z0-9+.-]*:|//)[^"'<>\s()]*\.html(?:[#?][^"'<>\s()]*)?(?=["'<)])`,
+    "g"
+  );
+  const offenders = [];
+  for (const { file, rel } of PAGES) {
+    for (const hit of read(file).match(HTML_URL) || []) {
+      if (!hit.includes("/partials/")) offenders.push(`${rel} :: ${hit.slice(1)}`);
+    }
+  }
+  for (const name of ["sitemap.xml", "sitemap-images.xml"]) {
+    for (const hit of read(join(ROOT, name)).match(/<loc>[^<]*\.html<\/loc>/g) || []) {
+      offenders.push(`${name} :: ${hit}`);
+    }
+  }
+  assert.deepEqual(offenders.slice(0, 20), [], `${offenders.length} .html URL(s) still published`);
+});
+
+test("redirect targets are final URLs, never a soft 404", () => {
+  const rules = read(join(ROOT, "_redirects"))
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"))
+    .map((line) => line.split(/\s+/));
+  const viaHtml = rules.filter(([, to]) => to.endsWith(".html")).map((r) => r.join(" "));
+  const soft404 = rules
+    .filter(([, to]) => /^\/404(-en)?(\.html)?$/.test(to))
+    .map((r) => r.join(" "));
+  assert.deepEqual(viaHtml, [], "rule targets a .html URL that redirects again");
+  assert.deepEqual(soft404, [], "rule redirects to the 404 page instead of returning 404");
+});
+
+test("every page belongs to a complete, reciprocal hreflang cluster", () => {
+  const clusters = new Map(PAGES.map(({ file, rel }) => [publicUrl(rel), alternates(read(file))]));
+  const problems = [];
+  for (const [url, alt] of clusters) {
+    const langs = Object.keys(alt).sort().join(",");
+    if (langs !== "ar,en,x-default") {
+      problems.push(`${url}: declares [${langs}]`);
+      continue;
+    }
+    if (alt["x-default"] !== alt.ar) problems.push(`${url}: x-default is not the Arabic page`);
+    if (url !== alt.ar && url !== alt.en) problems.push(`${url}: cluster does not include itself`);
+    for (const lang of ["ar", "en"]) {
+      const peer = clusters.get(alt[lang]);
+      if (!peer) problems.push(`${url}: ${lang} alternate ${alt[lang]} is not a page`);
+      else if (JSON.stringify(peer) !== JSON.stringify(alt))
+        problems.push(`${url}: ${lang} alternate declares a different cluster`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("English pages carry no Arabic text outside structured data", () => {
+  const ARABIC = /[\u0600-\u06FF]+(?:[\s\u0600-\u06FF]*[\u0600-\u06FF])?/g;
+  const offenders = [];
+  for (const { file, rel } of PAGES.filter(({ rel }) => /-en\.html$/.test(rel))) {
+    for (const hit of withoutStructuredData(read(file)).match(ARABIC) || []) {
+      offenders.push(`${rel} :: ${hit}`);
+    }
+  }
+  assert.deepEqual(
+    offenders.slice(0, 20),
+    [],
+    `${offenders.length} Arabic fragment(s) on English pages`
+  );
+});
+
+test("article columns can shrink below their widest content", () => {
+  // A grid track of plain `1fr` has an automatic minimum equal to its widest
+  // child, so one wide table widened the whole article past the screen.
+  const css = read(join(ROOT, "css", "article.css"));
+  assert.match(css, /\.article-layout\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(css, /\.lg\\:grid-cols-\\\[1fr_300px\\\]\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /\.article-body,\.prose-article\{min-width:0/);
+});
+
+test("every table sits in a keyboard-reachable horizontal scroller", () => {
+  const offenders = [];
+  for (const { file, rel } of PAGES) {
+    const html = read(file);
+    const tables = (html.match(/<table\b/g) || []).length;
+    const wrapped = (
+      html.match(
+        /<div class="table-scroll" tabindex="0" role="region" aria-label="[^"]+"><table\b/g
+      ) || []
+    ).length;
+    if (tables !== wrapped) offenders.push(`${rel}: ${tables - wrapped} of ${tables} unwrapped`);
+  }
+  assert.deepEqual(offenders, []);
+  assert.match(read(join(ROOT, "css", "site-shell.css")), /\.table-scroll\{[^}]*overflow-x:auto/);
+});
+
+test("the www host redirects permanently to the apex host", async (t) => {
+  await t.test("path and query survive the redirect", () => {
+    const res = canonicalRedirect(new URL("https://www.elfaridaice.com/contact-en?utm_source=x"));
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://elfaridaice.com/contact-en?utm_source=x");
+  });
+  await t.test("the apex host and preview hosts are served directly", () => {
+    assert.equal(canonicalRedirect(new URL("https://elfaridaice.com/")), null);
+    assert.equal(canonicalRedirect(new URL("https://main.elfarida-ice.pages.dev/")), null);
+  });
+});

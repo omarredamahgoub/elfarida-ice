@@ -123,10 +123,33 @@ export function isPublicPath(pathname) {
   return !NOT_PUBLIC.some((prefix) => p.startsWith(prefix));
 }
 
+/**
+ * The site answers on both elfaridaice.com and www.elfaridaice.com. Serving the
+ * same pages on two hosts splits ranking signals between duplicates, and the
+ * canonical tags alone are a hint search engines may ignore. Every page names
+ * the apex host as canonical, so the www host permanently redirects there,
+ * keeping the path and query string intact.
+ */
+const CANONICAL_HOST = "elfaridaice.com";
+const ALIAS_HOSTS = new Set(["www.elfaridaice.com"]);
+
+export function canonicalRedirect(url) {
+  if (!ALIAS_HOSTS.has(url.hostname)) return null;
+  const target = new URL(url);
+  target.protocol = "https:";
+  target.hostname = CANONICAL_HOST;
+  target.port = "";
+  return Response.redirect(target.toString(), 301);
+}
+
 export async function onRequest(context) {
   const { next, request } = context;
 
-  const { pathname } = new URL(request.url);
+  const url = new URL(request.url);
+  const redirect = canonicalRedirect(url);
+  if (redirect) return redirect;
+
+  const { pathname } = url;
   if (!isPublicPath(pathname)) {
     return new Response("Not Found", {
       status: 404,

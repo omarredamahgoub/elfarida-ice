@@ -1300,7 +1300,7 @@
       quick.appendChild(
         el("a", {
           class: "efi-cap-link",
-          href: lang() === "en" ? "/maintenance-contracts-en.html" : "/maintenance-contracts.html",
+          href: lang() === "en" ? "/maintenance-contracts-en" : "/maintenance-contracts",
           text: t("باقات عقود الصيانة ←", "Maintenance plans →"),
         })
       );

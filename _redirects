@@ -1,69 +1,66 @@
 # ═══════════════════════════════════════════════════════════════════
 # _redirects — Cloudflare Workers Static Assets
 # Site   : elfaridaice.com
-# Updated: 2026-05-09
+# Updated: 2026-12-02
 # ═══════════════════════════════════════════════════════════════════
 
 # ───────────────────────────────────────────────────────────────────
 # 1. LEGACY WORDPRESS — ENGLISH PAGES
 # ───────────────────────────────────────────────────────────────────
-/en                       /index-en.html      301
-/en/                      /index-en.html      301
-/en/home                  /index-en.html      301
-/en/home/                 /index-en.html      301
-/en/about-us              /about-en.html      301
-/en/about-us/             /about-en.html      301
-/en/about                 /about-en.html      301
-/en/about/                /about-en.html      301
-/en/contact-us            /contact-en.html    301
-/en/contact-us/           /contact-en.html    301
-/en/contact               /contact-en.html    301
-/en/contact/              /contact-en.html    301
-/en/services              /services-en.html   301
-/en/services/             /services-en.html   301
-/en/our-services          /services-en.html   301
-/en/our-services/         /services-en.html   301
-/en/projects              /projects-en.html   301
-/en/projects/             /projects-en.html   301
-/en/our-projects          /projects-en.html   301
-/en/our-projects/         /projects-en.html   301
-/en/portfolio             /projects-en.html   301
-/en/portfolio/            /projects-en.html   301
-/en/partners              /brands-en.html     301
-/en/partners/             /brands-en.html     301
-/en/our-partners          /brands-en.html     301
-/en/our-partners/         /brands-en.html     301
-/en/brands                /brands-en.html     301
-/en/brands/               /brands-en.html     301
-/en/blog                  /blog-en.html       301
-/en/blog/                 /blog-en.html       301
-/en/news                  /blog-en.html       301
-/en/news/                 /blog-en.html       301
-/en/faq                   /faq-en.html        301
-/en/services-technical    /services-technical-en.html  301
+/en                       /index-en           301
+/en/                      /index-en           301
+/en/home                  /index-en           301
+/en/home/                 /index-en           301
+/en/about-us              /about-en           301
+/en/about-us/             /about-en           301
+/en/about                 /about-en           301
+/en/about/                /about-en           301
+/en/contact-us            /contact-en         301
+/en/contact-us/           /contact-en         301
+/en/contact               /contact-en         301
+/en/contact/              /contact-en         301
+/en/services              /services-en        301
+/en/services/             /services-en        301
+/en/our-services          /services-en        301
+/en/our-services/         /services-en        301
+/en/projects              /projects-en        301
+/en/projects/             /projects-en        301
+/en/our-projects          /projects-en        301
+/en/our-projects/         /projects-en        301
+/en/portfolio             /projects-en        301
+/en/portfolio/            /projects-en        301
+/en/partners              /brands-en          301
+/en/partners/             /brands-en          301
+/en/our-partners          /brands-en          301
+/en/our-partners/         /brands-en          301
+/en/brands                /brands-en          301
+/en/brands/               /brands-en          301
+/en/blog                  /blog-en            301
+/en/blog/                 /blog-en            301
+/en/news                  /blog-en            301
+/en/news/                 /blog-en            301
+/en/faq                   /faq-en             301
+/en/services-technical    /services-technical-en       301
 
 # ───────────────────────────────────────────────────────────────────
 # 2. REMOVED PAGES
 # ───────────────────────────────────────────────────────────────────
-/webdev.html              /404.html           301
-/webdev                   /404.html           301
-/portfolio.html           /404.html           301
 
 # ───────────────────────────────────────────────────────────────────
 # 3. LEGACY WORDPRESS — ARABIC PAGES
 # ───────────────────────────────────────────────────────────────────
-/our-projects             /projects.html      301
-/our-projects/            /projects.html      301
-/our-partners             /brands.html        301
-/our-partners/            /brands.html        301
-/about-us                 /about.html         301
-/about-us/                /about.html         301
-/contact-us               /contact.html       301
-/contact-us/              /contact.html       301
-/our-services             /services.html      301
-/our-services/            /services.html      301
-/news                     /blog.html          301
-/news/                    /blog.html          301
+/our-projects             /projects           301
+/our-projects/            /projects           301
+/our-partners             /brands             301
+/our-partners/            /brands             301
+/about-us                 /about              301
+/about-us/                /about              301
+/contact-us               /contact            301
+/contact-us/              /contact            301
+/our-services             /services           301
+/our-services/            /services           301
+/news                     /blog               301
+/news/                    /blog               301
 
 # ───────────────────────────────────────────────────────────────────
 # 4. ARABIC ARTICLE ARCHIVES
@@ -72,37 +69,30 @@
 /ar/                      /                   301
 # NOTE (SEO fix M-1): the /ar/* catch-all was moved to the END of this
 # file (section 13) so the specific encoded Arabic URLs in sections 9–12
-# are matched BEFORE falling back to /blog.html. Cloudflare applies the
+# are matched BEFORE falling back to /blog. Cloudflare applies the
 # first matching rule top-to-bottom, so order matters here.
 
 # ───────────────────────────────────────────────────────────────────
 # 5. DATE & TAXONOMY ARCHIVES
 # ───────────────────────────────────────────────────────────────────
-/2020/*                   /blog.html          301
-/2021/*                   /blog.html          301
-/2022/*                   /blog.html          301
-/2023/*                   /blog.html          301
-/2024/*                   /blog.html          301
-/2025/*                   /blog.html          301
-/2026/*                   /blog.html          301
-/category/*               /blog.html          301
-/tag/*                    /blog.html          301
-/author/*                 /about.html         301
+/2020/*                   /blog               301
+/2021/*                   /blog               301
+/2022/*                   /blog               301
+/2023/*                   /blog               301
+/2024/*                   /blog               301
+/2025/*                   /blog               301
+/2026/*                   /blog               301
+/category/*               /blog               301
+/tag/*                    /blog               301
+/author/*                 /about              301
 
 # ───────────────────────────────────────────────────────────────────
 # 6. WORDPRESS ADMIN & FEEDS
 # ───────────────────────────────────────────────────────────────────
-/wp-admin                 /404.html           301
-/wp-admin/*               /404.html           301
-/wp-login.php             /404.html           301
-/wp-config.php            /404.html           301
-/xmlrpc.php               /404.html           301
-/feed                     /contact.html       301
-/feed/                    /contact.html       301
-/rss                      /contact.html       301
-/rss/                     /contact.html       301
-/comments/feed            /404.html           301
-/comments/feed/           /404.html           301
+/feed                     /contact            301
+/feed/                    /contact            301
+/rss                      /contact            301
+/rss/                     /contact            301
 
 # ───────────────────────────────────────────────────────────────────
 # 7. PATH NORMALIZATION
@@ -112,71 +102,71 @@
 # ───────────────────────────────────────────────────────────────────
 # 8. GEO PAGES
 # ───────────────────────────────────────────────────────────────────
-/cold-rooms/tabuk         /cold-rooms-tabuk.html          301
-/cold-rooms/hail          /cold-rooms-hail.html           301
-/cold-rooms/buraidah      /cold-rooms-buraidah.html       301
-/cold-rooms/abha          /cold-rooms-abha.html           301
-/cold-rooms/medina        /cold-rooms-medina.html         301
-/cold-rooms/makkah        /cold-rooms-makkah.html         301
-/cold-rooms/qatif         /cold-rooms-qatif.html          301
-/cold-rooms/hafr-al-batin /cold-rooms-hafr-al-batin.html  301
-/assets/articles/bitzer-maintenance.html  /assets/articles/bitzer-maintenance-ar.html  301
+/cold-rooms/tabuk         /cold-rooms-tabuk               301
+/cold-rooms/hail          /cold-rooms-hail                301
+/cold-rooms/buraidah      /cold-rooms-buraidah            301
+/cold-rooms/abha          /cold-rooms-abha                301
+/cold-rooms/medina        /cold-rooms-medina              301
+/cold-rooms/makkah        /cold-rooms-makkah              301
+/cold-rooms/qatif         /cold-rooms-qatif               301
+/cold-rooms/hafr-al-batin /cold-rooms-hafr-al-batin       301
+/assets/articles/bitzer-maintenance.html  /assets/articles/bitzer-maintenance-ar       301
 
 # ───────────────────────────────────────────────────────────────────
 # 9. INDUSTRY SHORTCUTS (non-conflicting slugs only)
 # ───────────────────────────────────────────────────────────────────
-/bakery                   /industries/bakeries.html         301
-/meat-cold-storage        /industries/meat.html             301
-/pharma                   /industries/pharmaceutical.html   301
-/sectors                  /industries.html                  301
-/our-industries           /industries.html                  301
-/dictionary               /glossary.html                    301
-/terms-glossary           /glossary.html                    301
-/questions                /faq.html                         301
-/help                     /faq.html                         301
-/technical-services       /services-technical.html          301
+/bakery                   /industries/bakeries              301
+/meat-cold-storage        /industries/meat                  301
+/pharma                   /industries/pharmaceutical        301
+/sectors                  /industries                       301
+/our-industries           /industries                       301
+/dictionary               /glossary                         301
+/terms-glossary           /glossary                         301
+/questions                /faq                              301
+/help                     /faq                              301
+/technical-services       /services-technical               301
 /ar/industries/*          /industries/:splat                301
 /en/industries/*          /industries/:splat-en             301
 
 # ───────────────────────────────────────────────────────────────────
 # 10. WORDPRESS SITEMAP — ARABIC PAGES (page-sitemap.xml)
 # ───────────────────────────────────────────────────────────────────
-/ar/%d9%85%d9%86-%d9%86%d8%ad%d9%86/              /about.html        301
-/ar/%d8%a7%d8%aa%d8%b5%d9%84-%d8%a8%d9%86%d8%a7/  /contact.html      301
+/ar/%d9%85%d9%86-%d9%86%d8%ad%d9%86/              /about             301
+/ar/%d8%a7%d8%aa%d8%b5%d9%84-%d8%a8%d9%86%d8%a7/  /contact           301
 /ar/%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3%d9%8a%d8%a9/  /             301
-/ar/%d8%b4%d8%b1%d9%83%d8%a7%d8%a4%d9%86%d8%a7/   /brands.html       301
-/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa%d9%86%d8%a7/   /services.html     301
-/ar/%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9%d9%86%d8%a7/ /projects.html 301
+/ar/%d8%b4%d8%b1%d9%83%d8%a7%d8%a4%d9%86%d8%a7/   /brands            301
+/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa%d9%86%d8%a7/   /services          301
+/ar/%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9%d9%86%d8%a7/ /projects      301
 
 # ───────────────────────────────────────────────────────────────────
 # 11. WORDPRESS SITEMAP — ARABIC POSTS (post-sitemap.xml)
 # ───────────────────────────────────────────────────────────────────
-/ar/%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa/         /blog.html         301
-/ar/%d9%85%d9%85%d9%8a%d8%b2%d8%a7%d8%aa-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d9%82%d8%af%d9%85%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3%d8%b3%d8%a9-%d8%a7%d9%84/  /blog.html  301
-/ar/%d8%ae%d8%af%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9/  /blog.html  301
-/ar/%d9%84%d9%88%d8%ad%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ad%d9%83%d9%85-%d9%88%d8%a7%d9%84%d9%83%d9%86%d8%aa%d8%b1%d9%88%d9%84-%d8%a7%d9%84%d9%85%d9%82%d8%af%d9%85%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3/  /blog.html  301
-/ar/%d8%a7%d9%84%d8%ac%d9%88%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%82%d9%86%d8%a9-%d9%88%d8%a7%d9%84%d8%a3%d8%af%d8%a7%d8%a1-%d8%a7%d9%84%d8%ae%d8%a7%d9%84%d9%8a-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d9%8a/  /blog.html  301
-/ar/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%ae%d8%a8%d8%b1%d8%a7%d8%a1-%d9%81%d9%8a-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac/  /blog.html  301
-/ar/%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%aa%d8%b7%d9%88%d8%b1-%d8%b4/  /blog.html  301
-/ar/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d9%88%d8%a7%d9%84%d9%81%d8%b1%d9%82-%d8%a8%d9%8a%d9%86-%d8%ba%d8%b1%d9%81-%d8%a7/  /blog.html  301
-/ar/%d8%aa%d8%b9%d8%b1%d9%81-%d8%b9%d9%84%d9%89-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9-%d9%85%d8%aa%d9%86%d9%88%d8%b9%d8%a9-%d9%85%d9%86-%d8%a3%d8%a8%d9%88%d8%a7%d8%a8-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa/  /blog.html  301
-/ar/%d8%aa%d9%81%d8%ad%d8%b5-%d9%85%d8%aa%d8%b9%d9%85%d9%82-%d9%84%d8%a3%d8%af%d9%88%d8%a7%d8%b1-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%81%d9%8a-%d8%aa%d8%ad%d9%82%d9%8a%d9%82/  /blog.html  301
-/ar/%d8%a7%d8%b3%d8%aa%d9%83%d8%b4%d9%81-%d8%aa%d9%86%d9%88%d8%b9-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%83%d8%aa%d8%b4%d9%81-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d9%85/  /blog.html  301
-/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d9%86-%d8%a7%d9%84%d8%ba%d8%b0%d8%a7%d8%a6%d9%8a-%d9%88%d8%ab%d9%88%d8%b1%d8%a9/  /blog.html  301
-/ar/%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1%d8%a7%d8%aa-%d9%85%d8%a8%d9%87%d8%b1%d8%a9-%d9%81%d9%8a-%d8%aa%d8%ae%d8%b2%d9%8a%d9%86-%d9%88%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d9%85/  /blog.html  301
-/ar/%d8%ae%d9%84%d9%81-%d8%a7%d9%84%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%b3-%d9%83%d9%8a%d9%81-%d9%8a%d8%aa%d9%85-%d8%aa%d8%ae%d8%b5%d9%8a%d8%b5-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%a8%d9%86%d8%a7%d8%a1-%d8%ba/  /blog.html  301
-/ar/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d8%b1%d9%8a%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a/  /blog.html  301
-/ar/%d8%b6%d9%85%d8%a7%d9%86-%d8%b3%d9%84%d8%a7%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%ba%d8%b0%d8%a7%d8%a6%d9%8a%d8%a9-%d9%85%d8%b9%d8%a7%d9%8a%d9%8a%d8%b1-%d8%a7/  /blog.html  301
-/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d9%88%d9%81%d8%b1%d8%a9-%d9%84%d9%84%d8%b7%d8%a7%d9%82%d8%a9/  /blog.html  301
-/ar/%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d8%a8%d8%aa%d9%83%d8%b1%d8%a9-%d8%b5%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d8%ad%d9%84%d9%88%d9%84-%d9%84/  /blog.html  301
-/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac%d9%85%d9%8a%d8%af-%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1-%d9%81%d9%8a-%d8%a7%d9%84%d8%ad%d9%81/  /blog.html  301
-/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%ad%d9%84%d9%88%d9%84-%d9%85%d8%aa%d8%b7%d9%88%d8%b1%d8%a9-%d9%84%d8%aa/  /blog.html  301
-/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%b3%d8%b1-%d8%aa%d9%85%d8%af%d9%8a%d8%af-%d8%b5%d9%84%d8%a7%d8%ad%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/  /blog.html  301
+/ar/%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa/         /blog              301
+/ar/%d9%85%d9%85%d9%8a%d8%b2%d8%a7%d8%aa-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d9%82%d8%af%d9%85%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3%d8%b3%d8%a9-%d8%a7%d9%84/  /blog       301
+/ar/%d8%ae%d8%af%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9/  /blog       301
+/ar/%d9%84%d9%88%d8%ad%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ad%d9%83%d9%85-%d9%88%d8%a7%d9%84%d9%83%d9%86%d8%aa%d8%b1%d9%88%d9%84-%d8%a7%d9%84%d9%85%d9%82%d8%af%d9%85%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b3/  /blog       301
+/ar/%d8%a7%d9%84%d8%ac%d9%88%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%82%d9%86%d8%a9-%d9%88%d8%a7%d9%84%d8%a3%d8%af%d8%a7%d8%a1-%d8%a7%d9%84%d8%ae%d8%a7%d9%84%d9%8a-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d9%8a/  /blog       301
+/ar/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%ae%d8%a8%d8%b1%d8%a7%d8%a1-%d9%81%d9%8a-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac/  /blog       301
+/ar/%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%aa%d8%b7%d9%88%d8%b1-%d8%b4/  /blog       301
+/ar/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d9%88%d8%a7%d9%84%d9%81%d8%b1%d9%82-%d8%a8%d9%8a%d9%86-%d8%ba%d8%b1%d9%81-%d8%a7/  /blog       301
+/ar/%d8%aa%d8%b9%d8%b1%d9%81-%d8%b9%d9%84%d9%89-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9-%d9%85%d8%aa%d9%86%d9%88%d8%b9%d8%a9-%d9%85%d9%86-%d8%a3%d8%a8%d9%88%d8%a7%d8%a8-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa/  /blog       301
+/ar/%d8%aa%d9%81%d8%ad%d8%b5-%d9%85%d8%aa%d8%b9%d9%85%d9%82-%d9%84%d8%a3%d8%af%d9%88%d8%a7%d8%b1-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%81%d9%8a-%d8%aa%d8%ad%d9%82%d9%8a%d9%82/  /blog       301
+/ar/%d8%a7%d8%b3%d8%aa%d9%83%d8%b4%d9%81-%d8%aa%d9%86%d9%88%d8%b9-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%83%d8%aa%d8%b4%d9%81-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d9%85/  /blog       301
+/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d9%86-%d8%a7%d9%84%d8%ba%d8%b0%d8%a7%d8%a6%d9%8a-%d9%88%d8%ab%d9%88%d8%b1%d8%a9/  /blog       301
+/ar/%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1%d8%a7%d8%aa-%d9%85%d8%a8%d9%87%d8%b1%d8%a9-%d9%81%d9%8a-%d8%aa%d8%ae%d8%b2%d9%8a%d9%86-%d9%88%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d9%85/  /blog       301
+/ar/%d8%ae%d9%84%d9%81-%d8%a7%d9%84%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%b3-%d9%83%d9%8a%d9%81-%d9%8a%d8%aa%d9%85-%d8%aa%d8%ae%d8%b5%d9%8a%d8%b5-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%a8%d9%86%d8%a7%d8%a1-%d8%ba/  /blog       301
+/ar/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d8%a9-%d8%b1%d9%8a%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a/  /blog       301
+/ar/%d8%b6%d9%85%d8%a7%d9%86-%d8%b3%d9%84%d8%a7%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%ba%d8%b0%d8%a7%d8%a6%d9%8a%d8%a9-%d9%85%d8%b9%d8%a7%d9%8a%d9%8a%d8%b1-%d8%a7/  /blog       301
+/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d9%88%d9%81%d8%b1%d8%a9-%d9%84%d9%84%d8%b7%d8%a7%d9%82%d8%a9/  /blog       301
+/ar/%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d8%a8%d8%aa%d9%83%d8%b1%d8%a9-%d8%b5%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d8%ad%d9%84%d9%88%d9%84-%d9%84/  /blog       301
+/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac%d9%85%d9%8a%d8%af-%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1-%d9%81%d9%8a-%d8%a7%d9%84%d8%ad%d9%81/  /blog       301
+/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%ad%d9%84%d9%88%d9%84-%d9%85%d8%aa%d8%b7%d9%88%d8%b1%d8%a9-%d9%84%d8%aa/  /blog       301
+/ar/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%b3%d8%b1-%d8%aa%d9%85%d8%af%d9%8a%d8%af-%d8%b5%d9%84%d8%a7%d8%ad%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/  /blog       301
 
 # ───────────────────────────────────────────────────────────────────
 # 12. WORDPRESS SITEMAP — CATEGORY (category-sitemap.xml)
 # ───────────────────────────────────────────────────────────────────
-/ar/category/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac%d9%85%d9%8a%d8%af/  /blog.html  301
+/ar/category/%d8%ba%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%88%d8%a7%d9%84%d8%aa%d8%ac%d9%85%d9%8a%d8%af/  /blog       301
 
 
 # ───────────────────────────────────────────────────────────────────
@@ -186,41 +176,58 @@
 # ───────────────────────────────────────────────────────────────────
 # 12b. LEGACY ARABIC PAGE URLS - decoded form (must precede the catch-all).
 # Cloudflare matches the URL-decoded path; the %xx rules in section 10 never fire.
-/ar/من-نحن               /about.html         301
-/ar/من-نحن/              /about.html         301
-/ar/اتصل-بنا             /contact.html       301
-/ar/اتصل-بنا/            /contact.html       301
+/ar/من-نحن               /about              301
+/ar/من-نحن/              /about              301
+/ar/اتصل-بنا             /contact            301
+/ar/اتصل-بنا/            /contact            301
 /ar/الرئيسية             /                   301
 /ar/الرئيسية/            /                   301
-/ar/شركاؤنا              /brands.html        301
-/ar/شركاؤنا/             /brands.html        301
-/ar/خدماتنا              /services.html      301
-/ar/خدماتنا/             /services.html      301
-/ar/مشاريعنا             /projects.html      301
-/ar/مشاريعنا/            /projects.html      301
+/ar/شركاؤنا              /brands             301
+/ar/شركاؤنا/             /brands             301
+/ar/خدماتنا              /services           301
+/ar/خدماتنا/             /services           301
+/ar/مشاريعنا             /projects           301
+/ar/مشاريعنا/            /projects           301
 
-/ar/*                     /blog.html          301
+/ar/*                     /blog               301
 
 
 # ───────────────────────────────────────────────────────────────────
 # 14. LEGACY 404 RECOVERY — old WordPress URLs surfaced in Search Console
+# Old WordPress admin/feed paths have no rule on purpose: they fall through
+# to a real 404 status, which search engines drop. A 301 to /404 page was a
+# soft 404 that kept them in the index.
 # (non-/ar paths, so order vs the /ar/* catch-all above does not matter)
 # ───────────────────────────────────────────────────────────────────
+/home/                    /                   301
+/en/home-2                /index-en           301
+/en/home-2/               /index-en           301
+/assets/articles          /blog               301
+/assets/articles/         /blog               301
+/assets/articles/index    /blog               301
+/غرف-التبريد-سر-تمديد-صلاحية-المنتجات-ا   /blog   301
+/غرف-التبريد-سر-تمديد-صلاحية-المنتجات-ا/  /blog   301
+/غرف-التبريد-الذكية-والموفرة-للطاقة       /assets/articles/energy-saving-tips   301
+/غرف-التبريد-الذكية-والموفرة-للطاقة/      /assets/articles/energy-saving-tips   301
+/غرف-التبريد-والتجميد-الابتكار-في-الحف    /blog   301
+/غرف-التبريد-والتجميد-الابتكار-في-الحف/   /blog   301
+/لوحات-التحكم-والكنترول-المقدمة-من-مؤس   /assets/articles/control-panel-maintenance   301
+/لوحات-التحكم-والكنترول-المقدمة-من-مؤس/  /assets/articles/control-panel-maintenance   301
 /home                     /                   301
-/our-partners/feed        /brands.html        301
+/our-partners/feed        /brands             301
 /wp-content/*             /                   301
-/من-نحن                   /about.html         301
-/من-نحن/                  /about.html         301
+/من-نحن                   /about              301
+/من-نحن/                  /about              301
 
 # ───────────────────────────────────────────────────────────────────
 # 15. MAINTENANCE CONTRACTS — short, memorable slugs for print/WhatsApp
 #
-# NOTE: do NOT add a `/maintenance-contracts -> /maintenance-contracts.html`
-# rule. Cloudflare already normalises `/x.html` to `/x`, so such a rule creates
-# an infinite redirect loop. The extensionless URL is served natively.
+# NOTE: targets are extensionless on purpose. Cloudflare normalises `/x.html`
+# to `/x`, so an `.html` target costs a second hop, and a rule from `/x` to
+# `/x.html` loops forever. The extensionless URL is served natively.
 # ───────────────────────────────────────────────────────────────────
-/maintenance              /maintenance-contracts.html      301
-/maintenance/             /maintenance-contracts.html      301
-/service-contract         /maintenance-contracts.html      301
-/عقود-الصيانة              /maintenance-contracts.html      301
-/en/maintenance           /maintenance-contracts-en.html   301
+/maintenance              /maintenance-contracts           301
+/maintenance/             /maintenance-contracts           301
+/service-contract         /maintenance-contracts           301
+/عقود-الصيانة              /maintenance-contracts           301
+/en/maintenance           /maintenance-contracts-en        301
