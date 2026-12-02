@@ -1,8 +1,8 @@
 /**
  * Interactive map of the company's branches.
  *
- * The page carries each branch as a plain list item (name, address, phone and a
- * Google Maps link) inside `[data-branches]`, so the information is readable
+ * The page carries each branch as a plain list item (name, address and a Google
+ * Maps link) inside `[data-branches]`, so the information is readable
  * and indexable without JavaScript. This script adds a small map above that
  * list with one labelled pin per branch; tapping or pressing Enter on a pin
  * opens the branch in Google Maps, which hands off to the Maps app on phones.
@@ -21,22 +21,31 @@
     '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>';
   var leaflet = null;
 
+  function loadInto(element) {
+    return new Promise(function (resolve, reject) {
+      element.onload = resolve;
+      element.onerror = reject;
+      document.head.appendChild(element);
+    });
+  }
+
+  /**
+   * Resolves once both the script and its stylesheet are in. Leaflet measures
+   * each tooltip when it opens; without the stylesheet the label is still a
+   * full-width block, so it would be placed hundreds of pixels off its pin.
+   */
   function loadLeaflet() {
     if (leaflet) return leaflet;
-    leaflet = new Promise(function (resolve, reject) {
-      var css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = LEAFLET_CSS;
-      document.head.appendChild(css);
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = LEAFLET_CSS;
 
-      var script = document.createElement("script");
-      script.src = LEAFLET_JS;
-      script.async = true;
-      script.onload = function () {
-        resolve(window.L);
-      };
-      script.onerror = reject;
-      document.head.appendChild(script);
+    var script = document.createElement("script");
+    script.src = LEAFLET_JS;
+    script.async = true;
+
+    leaflet = Promise.all([loadInto(css), loadInto(script)]).then(function () {
+      return window.L;
     });
     return leaflet;
   }
