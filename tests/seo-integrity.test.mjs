@@ -221,3 +221,57 @@ test("only confirmed form submissions count as leads", () => {
   assert.ok(trackContact.length > 0, "trackContact not found");
   assert.doesNotMatch(trackContact, /generate_lead/);
 });
+
+test("search snippets fit what Google displays and stay unique", () => {
+  const decode = (v) =>
+    v
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;|&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">");
+  const titles = new Map();
+  const problems = [];
+  for (const { file, rel } of PAGES) {
+    const html = read(file);
+    const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim() ?? "");
+    const desc = decode(html.match(/name="description"\s+content="([^"]*)"/)?.[1] ?? "");
+    if (!title || title.length > 60) problems.push(`${rel}: title is ${title.length} chars`);
+    if (!desc || desc.length > 160) problems.push(`${rel}: description is ${desc.length} chars`);
+    if (titles.has(title)) problems.push(`${rel}: title duplicates ${titles.get(title)}`);
+    titles.set(title, rel);
+    const og = html.match(/property="og:title"\s+content="([^"]*)"/);
+    if (og && decode(og[1]) !== title) problems.push(`${rel}: og:title differs from <title>`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("the home pages link every city landing page", () => {
+  const cities = PAGES.map(({ rel }) => rel).filter((rel) =>
+    /^cold-rooms-[a-z-]+\.html$/.test(rel)
+  );
+  for (const [home, suffix] of [
+    ["index.html", ""],
+    ["index-en.html", "-en"],
+  ]) {
+    const html = read(join(ROOT, home));
+    const missing = cities
+      .filter((rel) => rel.endsWith(`${suffix}.html`) && (suffix || !rel.endsWith("-en.html")))
+      .map((rel) => rel.replace(/\.html$/, ""))
+      .filter((slug) => !html.includes(`href="${slug}"`));
+    assert.deepEqual(missing, [], `${home} misses city links`);
+  }
+});
+
+test("Turnstile loads on demand instead of with every page", () => {
+  const offenders = PAGES.filter(({ file }) => read(file).includes("turnstile/v0/api.js")).map(
+    ({ rel }) => rel
+  );
+  assert.deepEqual(offenders, []);
+  for (const { file, rel } of PAGES) {
+    const html = read(file);
+    if (html.includes('class="cf-turnstile')) {
+      assert.match(html, /js\/turnstile-lazy\.js\?v=/, `${rel} has a widget but no loader`);
+    }
+  }
+});

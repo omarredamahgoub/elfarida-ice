@@ -84,7 +84,12 @@ export default [
   js.configs.recommended,
   prettier,
   {
-    files: ["js/index.js", "js/conversion-kit.js", "js/maintenance-estimator.js"],
+    files: [
+      "js/index.js",
+      "js/conversion-kit.js",
+      "js/maintenance-estimator.js",
+      "js/turnstile-lazy.js",
+    ],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "script",
